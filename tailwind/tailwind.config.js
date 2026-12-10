@@ -1,27 +1,8 @@
 module.exports = {
   content: ["../scripts/generate_site.py"],
-  safelist: [
-    "bg-accent-blue", "bg-primary", "bg-slate-50", "bg-slate-100", "bg-slate-200",
-    "bg-slate-300", "bg-slate-800",
-    "border-accent-blue",
-    "border-blue-200", "border-blue-300",
-    "border-emerald-200", "border-emerald-300",
-    "border-violet-200", "border-violet-300",
-    "border-amber-200", "border-amber-300",
-    "border-rose-200", "border-rose-300",
-    "border-slate-100", "border-slate-200",
-    "text-accent-blue", "text-primary", "text-secondary",
-    "text-emerald-600", "text-violet-600", "text-amber-600", "text-rose-500",
-    "text-slate-400",
-    "hover:border-blue-300", "hover:border-emerald-300", "hover:border-violet-300",
-    "hover:border-amber-300", "hover:border-rose-300",
-    "hover:bg-slate-100", "hover:bg-slate-200", "hover:text-primary",
-    "hover:text-blue-900", "hover:border-accent-blue/30",
-    "group-hover:border-blue-300", "group-hover:border-emerald-300",
-    "group-hover:border-violet-300", "group-hover:border-amber-300",
-    "group-hover:border-rose-300",
-    "disabled:opacity-30", "disabled:hover:bg-transparent",
-  ],
+  // v5부터 화면 스타일은 input.css의 일반 CSS 규칙으로 작성한다(Tailwind 유틸리티 미사용).
+  // 그래서 v4에서 JS가 조합하던 클래스용 safelist는 더 이상 필요 없다.
+  safelist: [],
   theme: {
     extend: {
       colors: {
