@@ -48,6 +48,8 @@ SW_PRECACHE_URLS = [
     "icons/icon-512.png",
     "icons/icon-maskable-512.png",
     "icons/apple-touch-icon.png",
+    "icons/favicon-v2.svg",
+    "icons/favicon-v2.png",
 ]
 
 SW_TEMPLATE = """// 자동 생성 파일 — scripts/generate_site.py 가 매주 배포 시점마다 다시 씀.
@@ -194,7 +196,10 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <title>광교테크노밸리 구내식당 식단표</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<!-- 파비콘은 이름에 버전(-v2)을 붙였다: 브라우저가 같은 주소의 탭 아이콘을 오래 기억하므로,
+     그림을 바꿀 때는 파일 이름을 바꿔야 예전 아이콘이 남지 않는다. -->
+<link rel="icon" href="icons/favicon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-v2.png" sizes="48x48" type="image/png">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="구내식당 식단표">
@@ -946,7 +951,7 @@ def copy_static_assets():
     icons_dst = SITE_DIR / "icons"
     if icons_src.exists():
         icons_dst.mkdir(parents=True, exist_ok=True)
-        for f in icons_src.glob("*.png"):
+        for f in list(icons_src.glob("*.png")) + list(icons_src.glob("*.svg")):
             shutil.copy(f, icons_dst / f.name)
 
     fonts_src = ASSETS_DIR / "fonts"
