@@ -5461,12 +5461,57 @@
             ]
           }
         ]
+      },
+      "2026-12-14": {
+        "date": "2026-12-14",
+        "weekday_label": "월요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-15": {
+        "date": "2026-12-15",
+        "weekday_label": "화요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-16": {
+        "date": "2026-12-16",
+        "weekday_label": "수요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-17": {
+        "date": "2026-12-17",
+        "weekday_label": "목요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-18": {
+        "date": "2026-12-18",
+        "weekday_label": "금요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
       }
     }
   },
   "rdb_center": {
     "label": "경기R&DB센터 구내식당",
-    "post_url": "https://pf.kakao.com/_XCVXb/contents/posts/115480170",
+    "post_url": "https://pf.kakao.com/_XCVXb/contents/posts/115564777",
     "days": {
       "2026-07-06": {
         "date": "2026-07-06",
@@ -12482,6 +12527,322 @@
             ]
           }
         ]
+      },
+      "2026-12-14": {
+        "date": "2026-12-14",
+        "weekday_label": "월요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [
+          {
+            "group_name": "중식 A코너",
+            "items": [
+              "모듬장조림",
+              "후랑크햄야채볶음",
+              "참나물겉절이",
+              "근대된장국",
+              "흑미밥,백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "중식 B코너",
+            "items": [
+              "짜장면/백미밥",
+              "후르츠탕수육",
+              "가지두반장볶음",
+              "반달단무지",
+              "근대된장국",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "플러스바",
+            "items": [
+              "그린샐러드",
+              "현미밥"
+            ]
+          },
+          {
+            "group_name": "중식 음료",
+            "items": [
+              "후식차, 숭늉"
+            ]
+          },
+          {
+            "group_name": "Take Out",
+            "items": [
+              "카프레제샐러드&드레싱",
+              "한끼슬림팩 or 한끼선식팩",
+              "샌드위치&음료"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식 일반식",
+            "items": [
+              "돈육고추장찌개",
+              "고기산적조림",
+              "새송이버섯볶음",
+              "오이생채",
+              "백미밥",
+              "포기김치,깍두기"
+            ]
+          }
+        ]
+      },
+      "2026-12-15": {
+        "date": "2026-12-15",
+        "weekday_label": "화요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [
+          {
+            "group_name": "중식 A코너",
+            "items": [
+              "갈릭베이컨볶음밥",
+              "생선까스",
+              "크림펜네",
+              "무비트피클",
+              "들깨미역국",
+              "흑미밥,백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "중식 B코너",
+            "items": [
+              "안동찜닭",
+              "메밀국수야채무침",
+              "배추된장무침",
+              "들깨미역국",
+              "흑미밥,백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "플러스바",
+            "items": [
+              "그린샐러드",
+              "현미밥"
+            ]
+          },
+          {
+            "group_name": "중식 음료",
+            "items": [
+              "후식차, 숭늉"
+            ]
+          },
+          {
+            "group_name": "Take Out",
+            "items": [
+              "단호박고구마샐러드&드레싱",
+              "한끼슬림팩 or 한끼선식팩",
+              "샌드위치&음료"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식 일반식",
+            "items": [
+              "사골우거지탕",
+              "매콤두부조림",
+              "호박새우젓볶음",
+              "양념깻잎지",
+              "백미밥",
+              "포기김치,깍두기"
+            ]
+          }
+        ]
+      },
+      "2026-12-16": {
+        "date": "2026-12-16",
+        "weekday_label": "수요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [
+          {
+            "group_name": "중식 A코너",
+            "items": [
+              "비벼주는나물비빔밥",
+              "메밀전병",
+              "꽈리멸치볶음",
+              "브로콜리흑임자무침",
+              "두부김치국",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "중식 B코너",
+            "items": [
+              "토마토계란덮밥",
+              "함박스테이크",
+              "알감자버터구이",
+              "콘샐러드",
+              "두부김치국",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "플러스바",
+            "items": [
+              "그린샐러드",
+              "현미밥"
+            ]
+          },
+          {
+            "group_name": "중식 음료",
+            "items": [
+              "후식차, 숭늉"
+            ]
+          },
+          {
+            "group_name": "Take Out",
+            "items": [
+              "크래미감자샐러드&드레싱",
+              "한끼슬림팩 or 한끼선식팩",
+              "샌드위치&음료"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식 일반식",
+            "items": [
+              "갈비양념돈불고기",
+              "상추쌈*쌈장",
+              "단호박조림",
+              "열무된장국",
+              "백미밥",
+              "포기김치,깍두기"
+            ]
+          }
+        ]
+      },
+      "2026-12-17": {
+        "date": "2026-12-17",
+        "weekday_label": "목요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [
+          {
+            "group_name": "중식 A코너",
+            "items": [
+              "탄두리카레라이스",
+              "야채고로케",
+              "그린빈스맛살볶음",
+              "실곤약야채무침",
+              "다시마무국",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "중식 B코너",
+            "items": [
+              "돈사태김치찜",
+              "명업채볶음",
+              "도토리묵야채무침",
+              "다시마무국",
+              "흑미밥,백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "플러스바",
+            "items": [
+              "그린샐러드",
+              "현미밥"
+            ]
+          },
+          {
+            "group_name": "중식 음료",
+            "items": [
+              "후식차, 숭늉"
+            ]
+          },
+          {
+            "group_name": "Take Out",
+            "items": [
+              "훈제오리샐러드&드레싱",
+              "한끼슬림팩 or 한끼선식팩",
+              "샌드위치&음료"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식 일반식",
+            "items": [
+              "장칼국수",
+              "해물파전",
+              "옛날꽈배기",
+              "청경채겉절이",
+              "백미밥",
+              "포기김치,깍두기"
+            ]
+          }
+        ]
+      },
+      "2026-12-18": {
+        "date": "2026-12-18",
+        "weekday_label": "금요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [
+          {
+            "group_name": "중식 A코너",
+            "items": [
+              "오징어콩나물찜",
+              "잡채말이어묵볶음",
+              "얼갈이나물무침",
+              "유부된장국",
+              "흑미밥,백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "중식 B코너",
+            "items": [
+              "크림스파게티",
+              "오리엔탈치킨까스",
+              "할라피뇨피클",
+              "유부된장국",
+              "백미밥",
+              "포기김치,깍두기"
+            ]
+          },
+          {
+            "group_name": "플러스바",
+            "items": [
+              "그린샐러드",
+              "현미밥"
+            ]
+          },
+          {
+            "group_name": "중식 음료",
+            "items": [
+              "후식차, 숭늉"
+            ]
+          },
+          {
+            "group_name": "Take Out",
+            "items": [
+              "닭가슴살샐러드&드레싱",
+              "한끼슬림팩 or 한끼선식팩",
+              "샌드위치&음료"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "미운영"
+            ]
+          }
+        ]
       }
     }
   },
@@ -17848,6 +18209,51 @@
             ]
           }
         ]
+      },
+      "2026-12-14": {
+        "date": "2026-12-14",
+        "weekday_label": "월요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-15": {
+        "date": "2026-12-15",
+        "weekday_label": "화요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-16": {
+        "date": "2026-12-16",
+        "weekday_label": "수요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-17": {
+        "date": "2026-12-17",
+        "weekday_label": "목요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
+      },
+      "2026-12-18": {
+        "date": "2026-12-18",
+        "weekday_label": "금요일",
+        "is_holiday": false,
+        "holiday_name": null,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
       }
     }
   }
