@@ -1,7 +1,7 @@
 // 자동 생성 파일 — scripts/generate_site.py 가 매주 배포 시점마다 다시 씀.
 // CACHE_VERSION이 바뀌면(=매주 월요일 재배포) 아래 activate 단계에서
 // 이전 주 캐시를 지우고 새 캐시로 자동 교체한다.
-const CACHE_VERSION = "20261214091907";
+const CACHE_VERSION = "20261214133524";
 const CACHE_NAME = "gbsa-menu-" + CACHE_VERSION;
 // 글꼴 전용 캐시 — 매주 교체하지 않는다(글꼴 파일 이름에 버전이 들어 있음).
 const FONT_CACHE = "gbsa-menu-fonts-v1";
