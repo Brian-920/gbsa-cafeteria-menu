@@ -12848,7 +12848,7 @@
   },
   "nano_gaeram": {
     "label": "한국나노기술원 구내식당",
-    "post_url": "https://pf.kakao.com/_APTxgn/contents/posts/115474860",
+    "post_url": "https://pf.kakao.com/_APTxgn/contents/posts/115583946",
     "days": {
       "2026-07-06": {
         "date": "2026-07-06",
@@ -18215,45 +18215,239 @@
         "weekday_label": "월요일",
         "is_holiday": false,
         "holiday_name": null,
-        "lunch_groups": [],
-        "dinner_groups": [],
-        "no_data": true
+        "lunch_groups": [
+          {
+            "group_name": "A코너",
+            "items": [
+              "코다리무조림",
+              "쌀밥/잡곡밥",
+              "콩나물국",
+              "어묵계란전",
+              "시래기된장나물",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "B코너",
+            "items": [
+              "물만두샤브국",
+              "쌀밥/잡곡밥",
+              "동그랑땡케첩볶음",
+              "시래기된장나물",
+              "꽃맛살누룽지샐러드",
+              "깍두기"
+            ]
+          },
+          {
+            "group_name": "PLUS",
+            "items": [
+              "그린샐러드/후식차"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "옛날도시락st비빔밥",
+              "수제비국",
+              "타코야끼",
+              "오복지무침",
+              "포기김치",
+              "숭늉"
+            ]
+          }
+        ]
       },
       "2026-12-15": {
         "date": "2026-12-15",
         "weekday_label": "화요일",
         "is_holiday": false,
         "holiday_name": null,
-        "lunch_groups": [],
-        "dinner_groups": [],
-        "no_data": true
+        "lunch_groups": [
+          {
+            "group_name": "A코너",
+            "items": [
+              "고깃집마무리볶음밥",
+              "콩가루배추국",
+              "두부구이*양념장",
+              "마늘종햄볶음",
+              "간장고추지",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "B코너",
+            "items": [
+              "뚝)닭개장",
+              "쌀밥/잡곡밥",
+              "두부구이*양념장",
+              "망향st비빔국수",
+              "간장고추지",
+              "깍두기"
+            ]
+          },
+          {
+            "group_name": "PLUS",
+            "items": [
+              "그린샐러드/후식차"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "참치야채죽",
+              "추가밥",
+              "계란장조림",
+              "명엽채조림",
+              "치커리겉절이",
+              "포기김치"
+            ]
+          }
+        ]
       },
       "2026-12-16": {
         "date": "2026-12-16",
         "weekday_label": "수요일",
         "is_holiday": false,
         "holiday_name": null,
-        "lunch_groups": [],
-        "dinner_groups": [],
-        "no_data": true
+        "lunch_groups": [
+          {
+            "group_name": "A코너",
+            "items": [
+              "콩비지찌개",
+              "쌀밥/잡곡밥",
+              "감자떡완자조림",
+              "호박버섯볶음",
+              "무생채",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "B코너",
+            "items": [
+              "비벼주는나물밥",
+              "계란파국",
+              "제육대파구이",
+              "무생채",
+              "구운김",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "PLUS",
+            "items": [
+              "그린샐러드/후식차"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "잔치국수",
+              "후리카케밥",
+              "해물부추전",
+              "오이지무침",
+              "포기김치"
+            ]
+          }
+        ]
       },
       "2026-12-17": {
         "date": "2026-12-17",
         "weekday_label": "목요일",
         "is_holiday": false,
         "holiday_name": null,
-        "lunch_groups": [],
-        "dinner_groups": [],
-        "no_data": true
+        "lunch_groups": [
+          {
+            "group_name": "A코너",
+            "items": [
+              "양송이하이라이스",
+              "맑은우동국",
+              "파스타샐러드",
+              "얼갈이나물",
+              "무말랭이무침",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "B코너",
+            "items": [
+              "나시고랭볶음밥",
+              "유부미소장국",
+              "미트볼토마토소스조림",
+              "파스타샐러드",
+              "감자채볶음",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "PLUS",
+            "items": [
+              "그린샐러드/후식차"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "햄김치볶음밥",
+              "어묵국",
+              "계란후라이",
+              "감자고로케*케찹",
+              "마카로니샐러드",
+              "포기김치"
+            ]
+          }
+        ]
       },
       "2026-12-18": {
         "date": "2026-12-18",
         "weekday_label": "금요일",
         "is_holiday": false,
         "holiday_name": null,
-        "lunch_groups": [],
-        "dinner_groups": [],
-        "no_data": true
+        "lunch_groups": [
+          {
+            "group_name": "A코너",
+            "items": [
+              "오징어순대볶음",
+              "쌀밥/잡곡밥",
+              "근대된장국",
+              "미역줄기볶음",
+              "숙주미나리나물",
+              "포기김치"
+            ]
+          },
+          {
+            "group_name": "B코너",
+            "items": [
+              "돼지김치찌개&라면사리",
+              "쌀밥/잡곡밥",
+              "쏘야케첩볶음",
+              "뿌리채소맛탕",
+              "검은콩조림",
+              "깍두기"
+            ]
+          },
+          {
+            "group_name": "PLUS",
+            "items": [
+              "그린샐러드/후식차"
+            ]
+          }
+        ],
+        "dinner_groups": [
+          {
+            "group_name": "석식",
+            "items": [
+              "석식미운영"
+            ]
+          }
+        ]
       }
     }
   }
