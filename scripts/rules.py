@@ -205,6 +205,7 @@ CHANNEL_OCR_HINTS = {
         "'플러스바'로 쓰고, 플러스바의 여러 행은 한 그룹의 items로 모으세요. "
         "여러 요일에 걸친 행(예: 100%현미밥 & 비빔고추장 & 참기름)은 해당 요일마다 넣으세요. "
         "요일 칸 위쪽의 'OPEN', '탕데이', '덮밥데이', '누들데이' 같은 장식 문구는 메뉴가 아니므로 "
+        "items에 넣지 마세요. 메뉴 칸 안의 '소고기: 호주산' 같은 원산지 표기도 메뉴가 아니므로 "
         "items에 넣지 마세요. 원산지·기타 안내사항은 notice에만 적으세요. "
         "두 코너 칸이 세로로 합쳐진 요일은 위쪽 절반을 A코너, 아래쪽 절반을 B코너로 나누세요."
     ),
@@ -212,6 +213,16 @@ CHANNEL_OCR_HINTS = {
 
 # 표의 빈 칸이 '-', '–', '.' 같은 찌꺼기 항목으로 읽히는 경우를 걸러낸다.
 PLACEHOLDER_ITEM = re.compile(r"^[\s\-\u2013\u2014~.,/]*$")
+
+# 메뉴 칸 아래의 원산지 표기('소고기: 호주산', '쭈꾸미: 베트남')가 메뉴로 읽힌 것을 걸러낸다
+# (2026-12-28 주간 경과원). 항목 전체가 '재료: 원산지' 모양일 때만 지우므로
+# '베트남쌀국수'나 '돈육김치찜(국내산)' 같은 메뉴는 남는다.
+_ORIGIN = (
+    r"(?:[가-힣]{1,6}산|국내|수입|호주|미국|중국|베트남|태국|러시아|브라질|칠레|페루|"
+    r"노르웨이|스페인|캐나다|뉴질랜드|인도네시아|인도|원양)"
+)
+_ORIGIN_LABEL = rf"[^::,/]{{1,15}}[::]\s*{_ORIGIN}(?:\s*[,/]\s*{_ORIGIN})*"
+ORIGIN_LABEL_ITEM = re.compile(rf"^\W*{_ORIGIN_LABEL}(?:\s*[,/]\s*{_ORIGIN_LABEL})*\W*$")
 
 
 def split_merged_groups(channel_name, group_name, items):
@@ -248,12 +259,15 @@ def display_group_name(channel_name, group_name):
 def normalize_groups(channel_name, group_name, items):
     """OCR 그룹 하나를 화면에 쓸 (그룹명, 항목들) 리스트로 정리한다.
 
-    분리 -> 이름 확정 -> 찌꺼기 항목 제거 순으로 처리한다.
+    분리 -> 이름 확정 -> 찌꺼기·원산지 항목 제거 순으로 처리한다.
     """
     normalized = []
     decoration = CHANNEL_DECORATION_ITEM.get(channel_name)
     for name, group_items in split_merged_groups(channel_name, group_name, items):
-        clean_items = [it for it in group_items if not PLACEHOLDER_ITEM.match(it or "")]
+        clean_items = [
+            it for it in group_items
+            if not PLACEHOLDER_ITEM.match(it or "") and not ORIGIN_LABEL_ITEM.match(it or "")
+        ]
         if decoration:
             clean_items = [it for it in clean_items if not decoration.match(it or "")]
         # 항목이 비어도 그룹 자체는 지우지 않는다. 원래 비어 있던 그룹(공휴일 등)을
