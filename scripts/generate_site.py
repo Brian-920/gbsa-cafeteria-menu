@@ -62,11 +62,22 @@ const FONT_CACHE = "gbsa-menu-fonts-v1";
 const PRECACHE_URLS = __SW_PRECACHE_URLS_JSON__;
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
+// 새 버전의 파일을 받아 캐시에 넣는다. 주소에 버전을 붙여(?v=...) 항상 서버에서 새로 받는다.
+// cache.addAll(주소)을 그대로 쓰면 브라우저가 10분간(GitHub Pages의 max-age=600) 보관 중인
+// 이전 index.html을 재사용해, 새 버전 캐시에 옛 식단표가 들어가고 다음 배포까지 새로고침해도
+// 바뀌지 않는다(2026-12-28 재현 확인).
+function precache(cache) {
+  return Promise.all(PRECACHE_URLS.map(function (url) {
+    return fetch(url + "?v=" + CACHE_VERSION).then(function (response) {
+      if (!response.ok) throw new Error(url + " " + response.status);
+      return cache.put(url, response);
+    });
+  }));
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS);
-    }).then(function () {
+    caches.open(CACHE_NAME).then(precache).then(function () {
       return self.skipWaiting();
     })
   );
@@ -979,7 +990,7 @@ def copy_static_assets():
 def write_service_worker(version: str):
     """sw.js를 SITE_DIR에 생성한다. version이 바뀌면(=매주 배포) 브라우저가
     새 서비스 워커로 교체하면서 이전 주 캐시를 자동으로 지운다."""
-    # 미리 받아둘 파일이 하나라도 없으면 서비스 워커 설치(cache.addAll)가 통째로 실패한다.
+    # 미리 받아둘 파일이 하나라도 없으면 서비스 워커 설치(precache)가 통째로 실패한다.
     # 실제로 만들어진 파일만 목록에 넣어 그런 일이 없게 한다.
     precache = [u for u in SW_PRECACHE_URLS if u == "./" or (SITE_DIR / u).exists()]
     missing = sorted(set(SW_PRECACHE_URLS) - set(precache))
