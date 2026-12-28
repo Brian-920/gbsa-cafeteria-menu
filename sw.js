@@ -1,18 +1,29 @@
 // 자동 생성 파일 — scripts/generate_site.py 가 매주 배포 시점마다 다시 씀.
 // CACHE_VERSION이 바뀌면(=매주 월요일 재배포) 아래 activate 단계에서
 // 이전 주 캐시를 지우고 새 캐시로 자동 교체한다.
-const CACHE_VERSION = "20261228130028";
+const CACHE_VERSION = "20261228131800";
 const CACHE_NAME = "gbsa-menu-" + CACHE_VERSION;
 // 글꼴 전용 캐시 — 매주 교체하지 않는다(글꼴 파일 이름에 버전이 들어 있음).
 const FONT_CACHE = "gbsa-menu-fonts-v1";
 const PRECACHE_URLS = ["./", "index.html", "styles.css", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-v2.svg", "icons/favicon-v2.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
+// 새 버전의 파일을 받아 캐시에 넣는다. 주소에 버전을 붙여(?v=...) 항상 서버에서 새로 받는다.
+// cache.addAll(주소)을 그대로 쓰면 브라우저가 10분간(GitHub Pages의 max-age=600) 보관 중인
+// 이전 index.html을 재사용해, 새 버전 캐시에 옛 식단표가 들어가고 다음 배포까지 새로고침해도
+// 바뀌지 않는다(2026-12-28 재현 확인).
+function precache(cache) {
+  return Promise.all(PRECACHE_URLS.map(function (url) {
+    return fetch(url + "?v=" + CACHE_VERSION).then(function (response) {
+      if (!response.ok) throw new Error(url + " " + response.status);
+      return cache.put(url, response);
+    });
+  }));
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS);
-    }).then(function () {
+    caches.open(CACHE_NAME).then(precache).then(function () {
       return self.skipWaiting();
     })
   );
