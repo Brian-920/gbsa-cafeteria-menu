@@ -6,7 +6,7 @@ scrape_menu.py가 만든 raw OCR 결과를 merge_archive.py가 정규화할 때 
 import math
 import os
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 DINNER_KEYWORDS = ["석식", "저녁"]
 
@@ -48,6 +48,25 @@ def extract_month_day(day: dict):
     return None
 
 
+def resolve_date(month: int, dom: int, now: datetime = None):
+    """연도가 없는 (월, 일)을 기준일에 가장 가까운 연도의 date로 확정한다. 없는 날짜면 None.
+
+    식단표에는 연도가 적혀 있지 않다. 실행 연도를 그대로 붙이면 12월 마지막 주
+    식단표의 '1월 1일'이 1년 전 날짜(2026-01-01)로 저장된다(2026-12-28 확인).
+    """
+    today = (now or now_kst()).date()
+    candidates = []
+    for year in (today.year - 1, today.year, today.year + 1):
+        try:
+            candidates.append(date(year, month, dom))
+        except ValueError:
+            continue
+    # 실제 있는 날짜라면 가장 가까운 연도와의 차이는 최대 반년이다. 그보다 멀면
+    # 그해에 없는 날짜(평년의 2월 29일)를 잘못 읽은 것이므로 버린다.
+    candidates = [d for d in candidates if abs((d - today).days) <= 183]
+    return min(candidates, key=lambda d: abs((d - today).days), default=None)
+
+
 def current_week_weekdays(now: datetime = None):
     """오늘(KST) 기준 이번 주 월~금 날짜(date 객체) 리스트를 반환한다.
 
@@ -63,9 +82,8 @@ def menu_matches_current_week(menu_json: dict, now: datetime = None) -> bool:
     """OCR 결과(menu_json)의 days 중 하나라도 이번 주 날짜(월~금)와
     (월, 일)이 일치하면 True. days가 비어있거나 날짜를 하나도 못 뽑으면 False.
 
-    주의: 연도 정보 없이 (월, 일)만 비교하므로, build_day_entry가 run_year를
-    기준으로 실제 날짜를 확정하는 방식과 동일한 전제(연말/연초 경계는 드묾)를
-    따른다.
+    식단표에는 연도가 없어 (월, 일)만 비교한다. 실제 연도는 저장할 때
+    resolve_date가 기준일에 가장 가까운 연도로 확정한다.
     """
     days = menu_json.get("days") or []
     if not days:

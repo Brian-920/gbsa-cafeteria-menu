@@ -7,6 +7,8 @@
 병합 시:
 - 채널별 예외 규칙(rules.py) 적용 — 중식/석식 분류, 특정 항목 제외, 표시 이름 고정
 - 대한민국 공휴일 여부 판정(holiday_utils.py) — 공휴일이면 메뉴 대신 공휴일명을 저장
+- 마지막에 모든 채널에 공휴일을 일괄 적용(apply_public_holidays) — 식단표에 그 날짜가
+  없거나 메뉴가 올라와 있어도 공휴일이면 공휴일 안내가 뜬다
 
 data/archive.json은 output/ 밖에 있어 .gitignore에 안 걸리고, 워크플로우가
 매 실행 후 이 파일을 저장소에 커밋해서 다음 실행에서도 이어서 누적된다.
@@ -41,15 +43,12 @@ def save_archive(archive: dict):
     ARCHIVE_PATH.write_text(json.dumps(archive, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def build_day_entry(day: dict, channel_name: str, run_year: int, holidays: dict, rechecked: bool = False):
+def build_day_entry(day: dict, channel_name: str, now: datetime, holidays: dict, rechecked: bool = False):
     md = rules.extract_month_day(day)
     if md is None:
         return None
-    month, dom = md
-
-    try:
-        d = date(run_year, month, dom)
-    except ValueError:
+    d = rules.resolve_date(*md, now)
+    if d is None:
         return None
     date_iso = d.isoformat()
 
@@ -83,6 +82,19 @@ def build_day_entry(day: dict, channel_name: str, run_year: int, holidays: dict,
     return entry
 
 
+def empty_day_entry(d: date, holiday_name: str = None) -> dict:
+    """메뉴가 없는 날짜의 자리표시. 공휴일명이 있으면 공휴일로 표시된다."""
+    return {
+        "date": d.isoformat(),
+        "weekday_label": WEEKDAY_KR[d.weekday()],
+        "is_holiday": holiday_name is not None,
+        "holiday_name": holiday_name,
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": True,
+    }
+
+
 def fill_missing_week_with_placeholder(channel_archive: dict, holidays: dict):
     """이번 주 식단표를 (5개 후보를 다 시도해도) 찾지 못한 채널에 대해,
     이번 주(월~금) 중 아직 아카이브에 없는 날짜를 '정보 없음' 상태의
@@ -97,18 +109,43 @@ def fill_missing_week_with_placeholder(channel_archive: dict, holidays: dict):
         if date_iso in channel_archive["days"]:
             continue  # 이미 과거 실행에서 채워진 날짜는 덮어쓰지 않음
 
-        holiday_name = holidays.get(date_iso)
-        channel_archive["days"][date_iso] = {
-            "date": date_iso,
-            "weekday_label": WEEKDAY_KR[d.weekday()],
-            "is_holiday": holiday_name is not None,
-            "holiday_name": holiday_name,
-            "lunch_groups": [],
-            "dinner_groups": [],
-            "no_data": True,
-        }
+        channel_archive["days"][date_iso] = empty_day_entry(d, holidays.get(date_iso))
         added += 1
     return added
+
+
+def apply_public_holidays(archive: dict, holidays: dict) -> list:
+    """평일 공휴일을 모든 채널에 '공휴일'로 표시한다. 새로 바뀐 '채널:날짜' 목록을 돌려준다.
+
+    식당이 올린 내용과 무관하게 적용한다.
+    - 식단표에 그 날짜가 아예 없으면(예: 12/31까지만 실린 식단표) 새로 채운다.
+    - 메뉴가 올라와 있으면 메뉴는 기록으로 남기고 공휴일 표시만 켠다(화면은 공휴일 안내).
+    화면의 주 이동(‹ ›)에 빈 주가 생기지 않도록, 데이터가 있는 주에만 적용한다.
+    """
+    def monday_of(d: date) -> date:
+        return d - timedelta(days=d.weekday())
+
+    weeks = {
+        monday_of(date.fromisoformat(date_iso))
+        for channel in archive.values()
+        for date_iso in channel["days"]
+    }
+    changed = []
+    for date_iso, holiday_name in sorted(holidays.items()):
+        d = date.fromisoformat(date_iso)
+        if d.weekday() >= 5 or monday_of(d) not in weeks:
+            continue
+        for name, channel in archive.items():
+            day = channel["days"].get(date_iso)
+            if day is None:
+                channel["days"][date_iso] = empty_day_entry(d, holiday_name)
+            elif not day.get("is_holiday"):
+                day["is_holiday"] = True
+                day["holiday_name"] = holiday_name
+            else:
+                continue
+            changed.append(f"{name}:{date_iso}")
+    return changed
 
 
 def apply_special_periods(archive: dict, holidays: dict) -> dict:
@@ -189,7 +226,7 @@ def main():
         menu = entry.get("menu", {})
         added = 0
         for day in menu.get("days", []):
-            day_entry = build_day_entry(day, name, run_year, holidays, bool(entry.get("rechecked")))
+            day_entry = build_day_entry(day, name, now_kst, holidays, bool(entry.get("rechecked")))
             if day_entry is None:
                 continue
             archive[name]["days"][day_entry["date"]] = day_entry
@@ -198,6 +235,10 @@ def main():
 
     for name, count in apply_special_periods(archive, holidays).items():
         print(f"[merge_archive] {name}: 임시 운영 기간 {count}일치 안내문/고정 메뉴 적용")
+
+    holiday_changes = apply_public_holidays(archive, holidays)
+    if holiday_changes:
+        print(f"[merge_archive] 공휴일 표시 적용: {', '.join(holiday_changes)}")
 
     save_archive(archive)
     print(f"\n아카이브 저장 완료: {ARCHIVE_PATH}")

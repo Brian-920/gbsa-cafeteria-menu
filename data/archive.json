@@ -6074,6 +6074,15 @@
             ]
           }
         ]
+      },
+      "2027-01-01": {
+        "date": "2027-01-01",
+        "weekday_label": "금요일",
+        "is_holiday": true,
+        "holiday_name": "1월1일",
+        "lunch_groups": [],
+        "dinner_groups": [],
+        "no_data": true
       }
     }
   },
@@ -13946,13 +13955,14 @@
         ],
         "dinner_groups": []
       },
-      "2026-01-01": {
-        "date": "2026-01-01",
-        "weekday_label": "목요일",
+      "2027-01-01": {
+        "date": "2027-01-01",
+        "weekday_label": "금요일",
         "is_holiday": true,
         "holiday_name": "1월1일",
         "lunch_groups": [],
-        "dinner_groups": []
+        "dinner_groups": [],
+        "no_data": true
       }
     }
   },
@@ -19960,33 +19970,6 @@
         "lunch_groups": [],
         "dinner_groups": [],
         "no_data": true
-      },
-      "2026-01-01": {
-        "date": "2026-01-01",
-        "weekday_label": "목요일",
-        "is_holiday": true,
-        "holiday_name": "1월1일",
-        "lunch_groups": [
-          {
-            "group_name": "A코너",
-            "items": []
-          },
-          {
-            "group_name": "B코너",
-            "items": []
-          },
-          {
-            "group_name": "PLUS",
-            "items": []
-          }
-        ],
-        "dinner_groups": [
-          {
-            "group_name": "석식",
-            "items": []
-          }
-        ],
-        "rechecked": true
       }
     }
   }
